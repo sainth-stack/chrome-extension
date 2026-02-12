@@ -711,96 +711,347 @@ function mountInPageUI() {
         position: fixed;
         right: 20px;
         top: 80px;
-        width: 360px;
+        width: 380px;
+        max-height: 560px;
         z-index: 2147483647;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         color: #1a1a1a;
+        box-sizing: border-box;
       }
+      #${INPAGE_ROOT_ID} * { box-sizing: border-box; }
       #${INPAGE_ROOT_ID} .ja-card {
         background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.12);
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 520px;
       }
       #${INPAGE_ROOT_ID} .ja-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 16px 18px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        padding: 12px 14px;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
         cursor: move;
         user-select: none;
       }
-      #${INPAGE_ROOT_ID} .ja-title {
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -0.3px;
-        margin: 0;
-      }
-      #${INPAGE_ROOT_ID} .ja-actions {
+      #${INPAGE_ROOT_ID} .ja-logo-wrap {
         display: flex;
-        gap: 8px;
+        align-items: center;
+        gap: 6px;
       }
-      #${INPAGE_ROOT_ID} .ja-minimize,
-      #${INPAGE_ROOT_ID} .ja-close {
-        background: rgba(255, 255, 255, 0.2);
-        border: none;
-        color: white;
-        font-size: 20px;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        cursor: pointer;
+      #${INPAGE_ROOT_ID} .ja-logo-icon {
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+        border-radius: 6px;
         display: flex;
         align-items: center;
         justify-content: center;
-      }
-      #${INPAGE_ROOT_ID} .ja-minimize {
-        font-size: 24px;
-      }
-      #${INPAGE_ROOT_ID} .ja-body {
-        padding: 20px 18px;
-      }
-      #${INPAGE_ROOT_ID} .ja-status {
+        color: #fff;
         font-size: 14px;
-        color: #475569;
-        margin-bottom: 8px;
-        min-height: 20px;
+        font-weight: 700;
       }
-      #${INPAGE_ROOT_ID} .ja-status.loading { color: #3b82f6; }
-      #${INPAGE_ROOT_ID} .ja-status.success { color: #10b981; font-weight: 600; }
-      #${INPAGE_ROOT_ID} .ja-status.error { color: #ef4444; font-weight: 600; }
+      #${INPAGE_ROOT_ID} .ja-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #111;
+        margin: 0;
+      }
+      #${INPAGE_ROOT_ID} .ja-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #${INPAGE_ROOT_ID} .ja-head-btn {
+        background: none;
+        border: none;
+        color: #6b7280;
+        font-size: 12px;
+        padding: 4px 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #${INPAGE_ROOT_ID} .ja-head-btn:hover { color: #111; }
+      #${INPAGE_ROOT_ID} .ja-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        padding: 0;
+        justify-content: center;
+        font-size: 18px;
+      }
+      #${INPAGE_ROOT_ID} .ja-tabs {
+        display: flex;
+        padding: 0 10px 0 14px;
+        gap: 4px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #fafafa;
+      }
+      #${INPAGE_ROOT_ID} .ja-tab {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7280;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        cursor: pointer;
+      }
+      #${INPAGE_ROOT_ID} .ja-tab:hover { color: #374151; }
+      #${INPAGE_ROOT_ID} .ja-tab.active {
+        color: #0ea5e9;
+        background: rgba(14, 165, 233, 0.08);
+        border-bottom-color: #0ea5e9;
+      }
+      #${INPAGE_ROOT_ID} .ja-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+      #${INPAGE_ROOT_ID} .ja-body {
+        padding: 14px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      #${INPAGE_ROOT_ID} .ja-panel { display: none; }
+      #${INPAGE_ROOT_ID} .ja-panel.active { display: block; }
+      #${INPAGE_ROOT_ID} .ja-autofill-box {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+        border-radius: 10px;
+        padding: 14px 16px;
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-autofill-box h3 {
+        margin: 0 0 6px 0;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #${INPAGE_ROOT_ID} .ja-autofill-box p {
+        margin: 0 0 12px 0;
+        font-size: 13px;
+        opacity: 0.95;
+      }
+      #${INPAGE_ROOT_ID} .ja-autofill-box .ja-status { color: rgba(255,255,255,0.95); margin-bottom: 8px; min-height: 18px; font-size: 13px; }
+      #${INPAGE_ROOT_ID} .ja-autofill-box .ja-status.loading { color: #fef08a; }
+      #${INPAGE_ROOT_ID} .ja-autofill-box .ja-status.success { color: #86efac; font-weight: 600; }
+      #${INPAGE_ROOT_ID} .ja-autofill-box .ja-status.error { color: #fca5a5; font-weight: 600; }
       #${INPAGE_ROOT_ID} .ja-progress {
         width: 100%;
         height: 4px;
-        background: #e2e8f0;
+        background: rgba(255,255,255,0.3);
         border-radius: 2px;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
         overflow: hidden;
       }
       #${INPAGE_ROOT_ID} .ja-progress-bar {
         height: 100%;
         width: 0%;
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        background: #fff;
         transition: width 0.3s ease;
       }
       #${INPAGE_ROOT_ID} .ja-action {
         width: 100%;
-        padding: 12px 16px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        padding: 10px 16px;
+        background: #fff;
+        color: #2563eb;
         border: none;
-        border-radius: 10px;
-        font-size: 15px;
+        border-radius: 8px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
       }
-      #${INPAGE_ROOT_ID} .ja-action:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
+      #${INPAGE_ROOT_ID} .ja-action:hover { background: #f0fdfa; }
+      #${INPAGE_ROOT_ID} .ja-action:disabled { opacity: 0.6; cursor: not-allowed; }
+      #${INPAGE_ROOT_ID} .ja-footer-links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #e5e7eb;
       }
+      #${INPAGE_ROOT_ID} .ja-footer-link {
+        background: none;
+        border: none;
+        color: #0ea5e9;
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+      }
+      #${INPAGE_ROOT_ID} .ja-footer-link:hover { text-decoration: underline; }
+      #${INPAGE_ROOT_ID} .ja-keywords-section { margin-bottom: 12px; }
+      #${INPAGE_ROOT_ID} .ja-keywords-section label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+      }
+      #${INPAGE_ROOT_ID} .ja-resume-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+      #${INPAGE_ROOT_ID} .ja-resume-row span { flex: 1; font-size: 13px; color: #374151; }
+      #${INPAGE_ROOT_ID} .ja-resume-row button {
+        background: none;
+        border: none;
+        color: #0ea5e9;
+        cursor: pointer;
+        padding: 4px;
+      }
+      #${INPAGE_ROOT_ID} .ja-tailor-btn {
+        width: 100%;
+        padding: 10px;
+        background: #e0f2fe;
+        color: #0369a1;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-tailor-btn:hover { background: #bae6fd; }
+      #${INPAGE_ROOT_ID} .ja-keyword-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-keyword-card h4 {
+        margin: 0 0 8px 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #111;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #${INPAGE_ROOT_ID} .ja-keyword-card .ja-score-text { font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+      #${INPAGE_ROOT_ID} .ja-keyword-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-matched { color: #2563eb; }
+      #${INPAGE_ROOT_ID} .ja-kw-unmatched { color: #6b7280; }
+      /* High/Low Priority sections - light blue bg (HireMateAI theme) */
+      #${INPAGE_ROOT_ID} .ja-kw-priority-section {
+        margin-bottom: 14px;
+        background: rgba(96, 165, 250, 0.04);
+        border: 1px solid #C5CAD1;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-priority-section:last-child { margin-bottom: 0; }
+      #${INPAGE_ROOT_ID} .ja-kw-priority-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: rgba(96, 165, 250, 0.08);
+        border-bottom: 1px solid #C5CAD1;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-priority-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-priority-count {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2563eb;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 14px;
+        font-size: 12px;
+        padding: 12px 14px;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-check {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 10px;
+        font-weight: bold;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-check.ja-matched {
+        background: #2563eb;
+      }
+      #${INPAGE_ROOT_ID} .ja-kw-check.ja-unmatched {
+        background: #6b7280;
+      }
+      #${INPAGE_ROOT_ID} .ja-profile-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-profile-card {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px;
+        cursor: pointer;
+      }
+      #${INPAGE_ROOT_ID} .ja-profile-card:hover { background: #f3f4f6; }
+      #${INPAGE_ROOT_ID} .ja-profile-card h4 { margin: 0 0 4px 0; font-size: 13px; color: #111; }
+      #${INPAGE_ROOT_ID} .ja-profile-card p { margin: 0; font-size: 11px; color: #6b7280; }
+      #${INPAGE_ROOT_ID} .ja-copy-tip {
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      #${INPAGE_ROOT_ID} .ja-profile-section {
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      #${INPAGE_ROOT_ID} .ja-profile-section:last-child { border-bottom: none; }
+      #${INPAGE_ROOT_ID} .ja-profile-section h4 { margin: 0 0 6px 0; font-size: 12px; font-weight: 600; color: #374151; }
+      #${INPAGE_ROOT_ID} .ja-profile-section .ja-value { font-size: 13px; color: #111; }
       #${INPAGE_ROOT_ID}.collapsed .ja-card { display: none; }
       #${INPAGE_ROOT_ID} .ja-mini {
         display: none;
@@ -810,41 +1061,137 @@ function mountInPageUI() {
         transform: translateY(-50%);
         width: 56px;
         height: 56px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
         color: white;
         border: none;
         border-radius: 50%;
         font-size: 24px;
         cursor: pointer;
-        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
         align-items: center;
         justify-content: center;
         transition: transform 0.2s;
       }
-      #${INPAGE_ROOT_ID} .ja-mini:hover {
-        transform: translateY(-50%) scale(1.1);
-      }
-      #${INPAGE_ROOT_ID}.collapsed .ja-mini {
-        display: flex;
-      }
+      #${INPAGE_ROOT_ID} .ja-mini:hover { transform: translateY(-50%) scale(1.1); }
+      #${INPAGE_ROOT_ID}.collapsed .ja-mini { display: flex; }
     </style>
     <div class="ja-card">
       <div class="ja-head" id="ja-drag-handle">
-        <div class="ja-title">✨ Auto-Fill Assistant</div>
-        <div class="ja-actions">
-          <button class="ja-minimize" id="ja-minimize" title="Minimize">−</button>
-          <button class="ja-close" id="ja-close" title="Close">×</button>
+        <div class="ja-logo-wrap">
+          <div class="ja-logo-icon">H</div>
+          <span class="ja-title">HireMate</span>
         </div>
+        <div class="ja-head-actions">
+
+          <button type="button" class="ja-close ja-head-btn" id="ja-close" title="Close">×</button>
+        </div>
+      </div>
+      <div class="ja-tabs">
+        <button type="button" class="ja-tab active" data-tab="autofill" id="ja-tab-autofill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z M4 4l7 7 3 3"/></svg>
+          Autofill
+        </button>
+        <button type="button" class="ja-tab" data-tab="keywords">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Keywords Score
+        </button>
+        <button type="button" class="ja-tab" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Profile
+        </button>
       </div>
       <div class="ja-body">
-        <div class="ja-status" id="ja-status">Ready to auto-fill</div>
-        <div class="ja-progress">
-          <div class="ja-progress-bar" id="ja-progress"></div>
+        <div class="ja-panel active" id="ja-panel-autofill">
+          <div class="ja-autofill-box">
+            <h3>Autofill this job application!</h3>
+            <p class="ja-status" id="ja-status">You have saved <strong>0 minutes</strong> by autofilling so far</p>
+            <div class="ja-progress"><div class="ja-progress-bar" id="ja-progress"></div></div>
+            <button type="button" class="ja-action" id="ja-run">Autofill this page</button>
+          </div>
+          <div class="ja-footer-links">
+            <button type="button" class="ja-footer-link">Save Job Instead</button>
+            <button type="button" class="ja-footer-link">Get referrals →</button>
+          </div>
         </div>
-        <button class="ja-action" id="ja-run">Scan & Fill Form</button>
+        <div class="ja-panel" id="ja-panel-keywords">
+          <div class="ja-keywords-section">
+            <label>Resume</label>
+            <div class="ja-resume-row">
+              <span>Default resume</span>
+              <button type="button" title="Change">›</button>
+              <button type="button" title="Preview">Preview</button>
+            </div>
+            <p style="font-size:11px;color:#9ca3af;margin:0 0 8px 0;">Bold % indicates keyword coverage.</p>
+            <button type="button" class="ja-tailor-btn">Tailor Resume</button>
+          </div>
+          <div class="ja-keyword-card">
+            <h4>Keyword Match – Needs Work</h4>
+            <p class="ja-score-text">Your resume has <strong>9 out of 24 (38%)</strong> keywords that appear in the job description.</p>
+            <p style="font-size:11px;background:#fef9c3;padding:6px 8px;border-radius:6px;margin:0 0 12px 0;">Try to get your score above <strong>70%</strong> to increase your chances!</p>
+            <div class="ja-kw-priority-section">
+              <div class="ja-kw-priority-header">
+                <span class="ja-kw-priority-title">High Priority Keywords ?</span>
+                <span class="ja-kw-priority-count">8/20</span>
+              </div>
+              <div class="ja-kw-grid">
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">Angular</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">MongoDB</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">JSON</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">JavaScript</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">Bootstrap</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">ReactJS</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">Python</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">XML</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">Apigee</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">Cassandra</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">HBase</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">NoSQL</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">C#</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">HTML</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">Spring</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">DOM</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">jQuery</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">ZeroMQ</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">Java</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">Ruby</span></div>
+              </div>
+            </div>
+            <div class="ja-kw-priority-section">
+              <div class="ja-kw-priority-header">
+                <span class="ja-kw-priority-title">Low Priority Keywords ?</span>
+                <span class="ja-kw-priority-count">1/4</span>
+              </div>
+              <div class="ja-kw-grid">
+                <div class="ja-kw-item"><span class="ja-kw-check ja-matched">✓</span><span class="ja-kw-matched">API</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">user interface</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">machine learning</span></div>
+                <div class="ja-kw-item"><span class="ja-kw-check ja-unmatched">✓</span><span class="ja-kw-unmatched">customer engagement</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ja-panel" id="ja-panel-profile">
+          <div class="ja-profile-cards">
+            <div class="ja-profile-card"><h4>Job Matches</h4><p>Fill out my preferences →</p></div>
+            <div class="ja-profile-card"><h4>Job Tracker</h4><p>Add your first job! →</p></div>
+          </div>
+          <div class="ja-copy-tip">Click any block of text below to copy it! Reference your profile to fill out your application.</div>
+          <div class="ja-profile-section">
+            <h4>Personal Information</h4>
+            <p class="ja-value">Add your profile in settings</p>
+          </div>
+          <div class="ja-profile-section">
+            <h4>Education</h4>
+            <p class="ja-value">No education provided.</p>
+          </div>
+          <div class="ja-profile-section">
+            <h4>Experience</h4>
+            <p class="ja-value">No experience provided.</p>
+          </div>
+        </div>
       </div>
     </div>
-    <button class="ja-mini" id="ja-open">✨</button>
+    <button class="ja-mini" id="ja-open">S</button>
   `;
   document.documentElement.appendChild(root);
 
@@ -852,9 +1199,19 @@ function mountInPageUI() {
   const progressBar = root.querySelector("#ja-progress");
   const runBtn = root.querySelector("#ja-run");
   const closeBtn = root.querySelector("#ja-close");
-  const minimizeBtn = root.querySelector("#ja-minimize");
   const openBtn = root.querySelector("#ja-open");
   const dragHandle = root.querySelector("#ja-drag-handle");
+
+  // Tab switching
+  root.querySelectorAll(".ja-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      root.querySelectorAll(".ja-tab").forEach((t) => t.classList.remove("active"));
+      root.querySelectorAll(".ja-panel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      const panel = root.querySelector("#ja-panel-" + tab.dataset.tab);
+      if (panel) panel.classList.add("active");
+    });
+  });
 
   const setStatus = (text, type = "") => {
     if (!statusEl) return;
@@ -903,7 +1260,6 @@ function mountInPageUI() {
   });
 
   closeBtn?.addEventListener("click", () => root.classList.add("collapsed"));
-  minimizeBtn?.addEventListener("click", () => root.classList.add("collapsed"));
   openBtn?.addEventListener("click", () => root.classList.remove("collapsed"));
 
   runBtn?.addEventListener("click", async () => {
